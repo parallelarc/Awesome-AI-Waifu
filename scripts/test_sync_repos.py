@@ -51,6 +51,19 @@ class EntryTests(unittest.TestCase):
             sync.fetch("https://example.org")
             self.assertIsNone(open_url.call_args.args[0].get_header("Authorization"))
 
+    @patch("sync_repos.urlopen")
+    def test_fetch_retries_transient_but_not_404(self, open_url):
+        resp = io.BytesIO(b'{"stargazers_count": 52399, "archived": false}')
+        open_url.side_effect = [OSError("ssl eof"), resp]
+        self.assertEqual(sync.fetch(URL), DATA)
+        self.assertEqual(open_url.call_count, 2)
+
+        open_url.reset_mock()
+        open_url.side_effect = HTTPError(URL, 404, "Not Found", {}, None)
+        with self.assertRaises(HTTPError):
+            sync.fetch(URL)
+        self.assertEqual(open_url.call_count, 1)
+
 
 class CommandTests(unittest.TestCase):
     def setUp(self):
@@ -115,11 +128,18 @@ class CommandTests(unittest.TestCase):
 
     def test_check_links(self):
         external = "https://example.org/List"
-        self.en.write_text(self.en.read_text() + LINE.replace(URL, external))
+        for path in (self.en, self.zh):
+            path.write_text(path.read_text() + LINE.replace(URL, external))
         self.fetch.side_effect = [TimeoutError("timeout"), DATA]
         self.assertEqual(self.cli("--validate-pr", "--check-links"), 1)
         self.assertEqual([c.args[0] for c in self.fetch.call_args_list], [external, URL.lower()])
         self.assertIn(external, self.output.getvalue())
+
+    def test_non_github_parity(self):
+        external = "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        self.en.write_text(self.en.read_text() + LINE.replace(URL, external))
+        self.assertEqual(self.cli("--validate-pr"), 1)
+        self.assertIn("README.zh-CN.md: missing " + external, self.output.getvalue())
 
     def test_mixed_results(self):
         for path in (self.en, self.zh):

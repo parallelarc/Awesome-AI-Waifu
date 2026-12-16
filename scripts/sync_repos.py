@@ -8,6 +8,7 @@ import sys
 from datetime import date
 from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -91,21 +92,30 @@ def parse_entries(filename, content):
     return entries, errors
 
 
-def fetch(url):
+def fetch(url, retries=2):
     repo = REPO.fullmatch(url)
     target = f"https://api.github.com/repos/{repo[1]}" if repo else url
     request = Request(target, headers={"User-Agent": "Awesome-AI-Waifu"})
     token = os.getenv("GITHUB_TOKEN")
     if repo and token:
         request.add_unredirected_header("Authorization", f"Bearer {token}")
-    with urlopen(request, timeout=15) as response:
-        if repo:
-            data = json.load(response)
-            if (not isinstance(data, dict)
-                    or type(data.get("stargazers_count")) is not int
-                    or not isinstance(data.get("archived"), bool)):
-                raise ValueError("invalid GitHub repository response")
-            return data
+    for attempt in range(retries + 1):
+        try:
+            with urlopen(request, timeout=15) as response:
+                if repo:
+                    data = json.load(response)
+                    if (not isinstance(data, dict)
+                            or type(data.get("stargazers_count")) is not int
+                            or not isinstance(data.get("archived"), bool)):
+                        raise ValueError("invalid GitHub repository response")
+                    return data
+                return None
+        except HTTPError as exc:
+            if exc.code < 500 or attempt == retries:
+                raise
+        except (OSError, HTTPException):
+            if attempt == retries:
+                raise
 
 
 def run(args):
@@ -118,9 +128,10 @@ def run(args):
     repos = {name: {url for url in urls if REPO.fullmatch(url)}
              for name, urls in entries.items()}
     all_repos = set.union(*repos.values())
+    all_urls = set.union(*(set(urls) for urls in entries.values()))
     if args.validate_pr:
         for name in FILES:
-            for url in sorted(all_repos - repos[name]):
+            for url in sorted(all_urls - set(entries[name])):
                 errors.append(f"{name}: missing {url}")
     if errors:
         print("\n".join(errors), file=sys.stderr)
@@ -130,7 +141,7 @@ def run(args):
     failed = False
     targets = all_repos if args.update else set()
     if args.check_links:
-        targets = set().union(*entries.values())
+        targets = all_urls
     for url in sorted(targets):
         try:
             metadata[url] = fetch(url)
@@ -140,7 +151,7 @@ def run(args):
 
     if args.validate_pr:
         if not failed:
-            print(f"Validated both READMEs ({len(all_repos)} repositories).")
+            print(f"Validated both READMEs ({len(all_urls)} entries, {len(all_repos)} GitHub repositories).")
         return int(failed)
     if failed and args.strict:
         return 1
