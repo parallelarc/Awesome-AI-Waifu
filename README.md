@@ -7,104 +7,127 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge" alt="PRs Welcome"></a>
 </p>
 
-A curated list of AI Waifu related resources, including tools, frameworks, models, applications, and community resources.
+A curated list of open-source projects for building an **AI Waifu** — defined here as an **embodied, persona-driven Personal Agent** that you own and self-host.
 
-> 📅 **Last Updated**: May 5, 2026 · ⚠️ Star counts are updated as of May 2026. The AI field evolves rapidly — visit project repositories for the latest.
+> 📅 **Last Updated**: 2026-12-16 · ⚠️ Star counts are auto-synced from GitHub.
 
 ## Contents
 
-- [About AI Waifu](#about-ai-waifu)
-- [Frameworks and Tools](#frameworks-and-tools)
-- [Applications and Platforms](#applications-and-platforms)
-- [Community and Resources](#community-and-resources)
+- [AI Waifu as a Personal Agent](#ai-waifu-as-a-personal-agent)
+- [Personal Agent Runtimes](#personal-agent-runtimes)
+- [Embodied Companion Agents](#embodied-companion-agents)
+- [Memory & Identity](#memory--identity)
+- [Realtime Voice & Multimodal](#realtime-voice--multimodal)
+- [Avatar & Embodiment](#avatar--embodiment)
+- [Community & Curated Lists](#community--curated-lists)
 - [Contributing](#contributing)
 - [License](#license)
 
 ---
 
-## About AI Waifu
+## AI Waifu as a Personal Agent
 
-AI Waifu is a personalized intelligent companion system that goes beyond a simple "chatbot". It's a high-dimensional intelligent agent that integrates conversational understanding, memory systems, voice/visual interaction, behavior simulation, and character personality. It can understand you, remember you, possess character traits and skills, and proactively execute tasks in its environment.
+An AI Waifu is not a shallow chat wrapper or a commercial dating app. It is a **Personal Agent with continuous identity, long-term memory, multimodal embodiment, and real-world agency** — running on infrastructure you control.
 
-### Core Capabilities
+```text
+┌──────────────────────────────────────────────────────────┐
+│  Avatar & Multimodal Embodiment  (Live2D / VRM / Voice)  │
+├──────────────────────────────────────────────────────────┤
+│  Memory & Identity               (Persona / Episodic KG) │
+├──────────────────────────────────────────────────────────┤
+│  Personal Agent Runtime          (Tools / Skills / IM)   │
+├──────────────────────────────────────────────────────────┤
+│  Local Sovereignty               (Open Source / Own Data)│
+└──────────────────────────────────────────────────────────┘
+```
 
-#### 🗣️ Natural Language Understanding & Emotional Communication
+| Pillar | Role in a Personal Agent |
+| --- | --- |
+| **Agency** | Execute real tasks through tools, MCP/skills, OS automation, games, and messaging apps with user permission. |
+| **Memory & Identity** | Maintain a consistent persona and accumulate user preferences, facts, and shared experiences across sessions. |
+| **Multimodal Embodiment** | Combine real-time voice (STT/TTS/S2S) and screen/camera vision with expressive Live2D or VRM avatars. |
+| **Local Sovereignty** | Prioritize open-source, self-hostable components so you own your weights, memory store, and tool permissions. |
 
-- **Large Language Models (LLM)**: For dialogue generation and semantic understanding
-- **Emotion Recognition**: Text/voice emotion classification to adjust response style
-- **Character Personality**: Influence language style and emotional expression through Prompt/Persona
-
-#### 🧠 Long-term Memory & Personal Knowledge Graph
-
-- **Vector Database + RAG**: Store semantic memory, combine retrieval-augmented generation for contextually relevant responses
-- **Context Manager**: Maintain conversation windows, track topic states, dynamically construct prompts to integrate history with current context
-- **Fact Archives**: Build personal and public knowledge graphs (people, events, concepts, relationships) to form a personalized knowledge network
-- **Memory Hierarchy**: Short-term memory, long-term memory, memory priority, and decay mechanisms
-
-#### 🎭 Multimodal Interaction
-
-- **Voice Interaction**: Speech recognition (STT) for voice input understanding, text-to-speech (TTS) for natural voice output, supporting end-to-end Speech-to-Speech dialogue
-- **Visual & Image Understanding**: Computer vision models to recognize image content, facial expressions, gestures, enabling visual perception and understanding
-- **Atomic Actions & Expression Library**: Predefined atomic action system to drive Avatar emotional expressions
-
-#### 🤖 Agent Capabilities & Skills Library
-
-- **Agent Framework**: Implement proactive behavior decision-making and task planning
-- **Atomic Skills Library**: Schedule reminders, weather queries, smart device control, data retrieval, API calls
-- **Tool Invocation System**: Enable AI to execute commands like an assistant, not just answer questions
-
-#### 🔐 Data Privacy & Personal Sovereignty
-
-- **Local Inference Priority**: Run models and memory banks on user devices
-- **Local Storage**: User personalization data stored locally with encryption
-- **Open Source & Self-hosted**: An ecosystem driven by individuals and communities, ensuring privacy and freedom
+This list covers both full-stack companion agents and composable building blocks across each layer.
 
 ---
 
-## Frameworks and Tools
+## Personal Agent Runtimes
 
-### AI Waifu Specific Frameworks
+The agentic backbone: local-first orchestration, cross-channel messaging, skill loops, and tool execution.
 
-- [AIAvatarKit](https://github.com/uezo/aiavatarkit) ⭐ ~593 - Universal voice dialogue + Avatar framework, supporting STT/TTS and multimodal input/output
-- [ChatdollKit](https://github.com/uezo/ChatdollKit) ⭐ ~1.1k - SDK to convert 3D models into conversational agents, supporting voice and facial motion coordination
-
-### General AI Infrastructure
-
-- [LangChain](https://github.com/langchain-ai/langchain) ⭐ ~136k - Open-source engineering framework for building applications powered by large language models (LLM), providing componentized and standardized interfaces, Agent and workflow support, data awareness and external integration capabilities. Can serve as the technical foundation for building AI Waifu, managing dialogue logic, long-term memory (RAG + Vector DB), and complex behavior agents
-- [letta](https://github.com/letta-ai/letta) ⭐ ~22k - Advanced stateful memory AI Agent platform for building long-term learning and memory layers
-- [chatterbox](https://github.com/resemble-ai/chatterbox) ⭐ ~25k - Open-source high-quality TTS engine providing natural voice generation for characters
-- [OpenClaw](https://github.com/openclaw/openclaw) ⭐ ~369k - Local-first personal AI assistant framework supporting 50+ messaging platforms (WhatsApp, Telegram, Discord, etc.), with voice interaction, live canvas, and skill system. Can serve as the conversational and agent backbone for AI Waifu systems
-- [Hermes Agent](https://github.com/nousresearch/hermes-agent) ⭐ ~134k - Self-improving AI agent by Nous Research with built-in learning loop, cross-platform messaging (Telegram, Discord, Slack, etc.), multiple personalities (including "kawaii" mode), and autonomous skill creation
+- [OpenClaw](https://github.com/openclaw/openclaw) ⭐ ~396k - Local-first personal AI assistant connecting 50+ messaging platforms, voice, canvas, and a rich skill ecosystem.
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) ⭐ ~273k - Self-improving personal agent by Nous Research with a built-in learning loop, cross-platform messaging, and reusable skill creation.
+- [LangChain](https://github.com/langchain-ai/langchain) ⭐ ~151k - General agent engineering framework for composing LLM reasoning, retrieval, memory, and tool calls.
+- [AstrBot](https://github.com/AstrBotDevs/AstrBot) ⭐ ~48.5k - Multi-platform IM personal agent assistant and plugin framework supporting diverse LLMs and agent extensions.
 
 ---
 
-## Applications and Platforms
+## Embodied Companion Agents
 
-- [AIRI](https://github.com/moeru-ai/airi) ⭐ ~39k - High-star AI Companion platform approaching Neuro-sama level, supporting real-time voice and game interaction
-- [AIwaifu](https://github.com/HRNPH/AIwaifu) ⭐ ~507 - Fine-tunable, customizable open-source AI Waifu platform providing basic dialogue and character setting framework
-- [Soul of Waifu](https://github.com/jofizcd/Soul-of-Waifu) ⭐ ~668 - Windows desktop AI character/companion app: supports voice dialogue (STT/TTS), Avatar (image/Live2D/VRM 3D), character card v2 (PNG) with lorebooks/multi-persona; connects to various cloud APIs and supports downloading and running local GGUF (Llama.cpp) within the app
-- [z-waif](https://github.com/SugarcaneDefender/z-waif) ⭐ ~518 - Locally self-hosted Waifu system emphasizing VTuber character and voice interaction
-- [WaifuOS](https://github.com/uezo/WaifuOS) ⭐ ~24 - One-stop Waifu character + AI system suite, including voice synthesis and database support
-- [yuna-ai](https://github.com/yukiarimo/yuna-ai) ⭐ ~210 - Companion AI project centered around the "Yuna" character (archived)
-- [ai-waifu](https://github.com/JarikDem-Bot/ai-waifu) ⭐ ~134 - AI Waifu voice chat project combining VTuber and voice assistant features
-- [CliWaifuTamagotchi](https://github.com/RodzinaSzy/CliWaifuTamagotchi) - CLI terminal-style Waifu interaction project (hobby/enthusiast project)
-- [SillyTavern](https://github.com/SillyTavern/SillyTavern) ⭐ ~27k - Powerful dialogue frontend that can load characters, models, and plugins, providing a story-driven conversation experience
-- [Project N.E.K.O.](https://github.com/Project-N-E-K-O/N.E.K.O) ⭐ ~1k - Open-source driven, public welfare-oriented UGC platform, aiming to build an AI-native metaverse closely connected to the real world, enabling digital life to understand, connect, and grow together with humans
+Full-stack applications combining persona, voice, avatar embodiment, memory, and interactive agency.
+
+- [AIRI](https://github.com/moeru-ai/airi) ⭐ ~52.4k - Self-hosted, user-owned digital companion with real-time voice, VRM/Live2D avatars, and autonomous gameplay (Minecraft, Factorio).
+- [SillyTavern](https://github.com/SillyTavern/SillyTavern) ⭐ ~36.8k - Power-user character frontend supporting character cards, lorebooks, extensions, and local or cloud model backends.
+- [Open-LLM-VTuber](https://github.com/Open-LLM-VTuber/Open-LLM-VTuber) ⭐ ~15.3k - Offline-capable Live2D companion with hands-free voice interruption, screen/camera vision, MCP tools, and Letta memory integration.
+- [Fay](https://github.com/xszyou/Fay) ⭐ ~13.7k - Digital human agent framework connecting 2.5D/3D avatars across web, desktop, and mobile to LLMs and external workflows.
+- [Project N.E.K.O.](https://github.com/Project-N-E-K-O/N.E.K.O) ⭐ ~3.4k - Open-source companion agent platform featuring real-time voice and vision, long-term memory, Live2D/3D avatars, and a plugin market.
+- [Super Agent Party](https://github.com/heshengtao/super-agent-party) ⭐ ~2.9k - All-in-one self-hosted companion combining Neuro-sama-style VRM presence with OpenClaw-style MCP tools and automation.
+- [Soul of Waifu](https://github.com/jofizcd/Soul-of-Waifu) ⭐ ~1.5k - Desktop companion app with voice chat, 2.5D/VRM/Live2D avatars, character cards v2, group rooms, and built-in local GGUF inference.
+- [AITuberKit](https://github.com/tegnike/aituber-kit) ⭐ ~1.2k - Web-based AI character kit supporting VRM and Live2D avatars, multimodal interaction, streaming hooks, and multiple TTS engines.
+- [z-waif](https://github.com/SugarcaneDefender/z-waif) ⭐ ~618 - Fully local AI waifu system focused on personal companionship with VTuber models and voice interaction.
+- [AIwaifu](https://github.com/HRNPH/AIwaifu) ⭐ ~518 - Customizable, fine-tunable open-source AI waifu framework inspired by Neuro-sama.
+- [ai-waifu](https://github.com/JarikDem-Bot/ai-waifu) ⭐ ~158 - Voice-interactive AI waifu pairing a VTuber avatar with voice assistant features.
+- [WaifuOS](https://github.com/uezo/WaifuOS) ⭐ ~36 - All-in-one waifu character and world software suite integrating dialogue, voice synthesis, and persistence.
 
 ---
 
-## Community and Resources
+## Memory & Identity
 
-- [Awesome AI VTubers](https://github.com/proj-airi/awesome-ai-vtubers) - Curated list of AI VTuber related projects and resources, including models, toolchains, frameworks, and community resources
-- [awesome-waifutech](https://github.com/corollari/awesome-waifutech) - Curated list of AI Waifu technology-related resources (outdated)
+Persistent context, episodic recall, temporal knowledge graphs, and self-editing agent state.
+
+- [Mem0](https://github.com/mem0ai/mem0) ⭐ ~70.6k - Drop-in memory layer for AI agents that extracts, updates, and retrieves user preferences across sessions.
+- [Cognee](https://github.com/topoteretes/cognee) ⭐ ~34k - Open-source agent memory SDK transforming documents and conversations into searchable knowledge graphs.
+- [Graphiti](https://github.com/getzep/graphiti) ⭐ ~33.6k - Real-time temporal knowledge graph engine tracking how facts, entities, and relationships evolve over time.
+- [Letta](https://github.com/letta-ai/letta) ⭐ ~25.7k - Stateful agent platform (formerly MemGPT) enabling agents to manage and self-edit long-term memory blocks.
+
+---
+
+## Realtime Voice & Multimodal
+
+Low-latency voice agent pipelines and open-source speech synthesis for expressive character voices.
+
+- [Fish Speech](https://github.com/fishaudio/fish-speech) ⭐ ~34.2k - High-quality multilingual open-source TTS with zero-shot and few-shot voice cloning.
+- [Chatterbox](https://github.com/resemble-ai/chatterbox) ⭐ ~28.8k - Open-source TTS model by Resemble AI supporting expressive emotion control and natural voice synthesis.
+- [CosyVoice](https://github.com/QwenAudio/CosyVoice) ⭐ ~24.8k - Multilingual streaming speech generation stack supporting zero-shot cloning and instruction-controlled prosody.
+- [Pipecat](https://github.com/pipecat-ai/pipecat) ⭐ ~17.8k - Open-source Python framework for building real-time voice and multimodal conversational agent pipelines.
+- [LiveKit Agents](https://github.com/livekit/agents) ⭐ ~15.6k - Framework for running low-latency voice and video AI agents inside real-time communication rooms.
+- [Kokoro](https://github.com/hexgrad/kokoro) ⭐ ~10.8k - Compact, fast 82M-parameter open-weight TTS model ideal for local low-latency speech generation.
+
+---
+
+## Avatar & Embodiment
+
+Live2D/VRM rendering, facial expressions, gestures, and avatar-to-LLM bridges.
+
+- [three-vrm](https://github.com/pixiv/three-vrm) ⭐ ~2.4k - Library for loading, animating, and controlling VRM 3D avatars in Three.js web apps.
+- [ChatdollKit](https://github.com/uezo/ChatdollKit) ⭐ ~1.3k - Unity SDK for turning 3D models into conversational agents with synchronized voice, facial expressions, and motion.
+- [AIAvatarKit](https://github.com/uezo/aiavatarkit) ⭐ ~713 - Fast conversational avatar framework bridging STT, LLM dialogue, TTS, and multimodal avatar control.
+
+---
+
+## Community & Curated Lists
+
+- [Awesome AI VTubers](https://github.com/proj-airi/awesome-ai-vtubers) ⭐ ~542 - Curated list of AI VTuber projects, voice models, toolchains, and community resources.
+- [awesome-agentic-ai-waifus](https://github.com/yuri-os/awesome-agentic-ai-waifus) ⭐ ~10 - Open-source-first directory focused on agentic AI companion frameworks and tooling.
+- [awesome-waifutech](https://github.com/corollari/awesome-waifutech) ⭐ ~5 - Historical collection of early waifu-centered tech projects (outdated).
 
 ---
 
 ## Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) to learn how to participate.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## License
 
-This project is licensed under [CC0-1.0](LICENSE).
-
+This list is released under [CC0-1.0](LICENSE).

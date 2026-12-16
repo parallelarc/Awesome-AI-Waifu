@@ -1,60 +1,39 @@
-# Contributing Guide
+# Contributing to Awesome AI Waifu
 
-Thank you for your interest in the Awesome AI Waifu project! We welcome all forms of contributions.
+[中文指南](CONTRIBUTING.zh-CN.md)
 
-[中文文档](CONTRIBUTING.zh-CN.md)
+## Inclusion Criteria
 
-## How to Contribute
+Submit open-source, self-hostable applications, frameworks or components that help build embodied, persona-driven personal agents. Explain what the project lets a user do. Curated lists should point readers to relevant open projects.
 
-### Adding New Resources
+## Out of Scope
 
-1. Fork this repository
-2. Create your feature branch (`git checkout -b feature/AmazingResource`)
-3. Add new resources under the appropriate category in README.md
-4. Ensure you follow this format:
-   - `- [Resource Name](link) - Brief description`
-   - Description should be concise and clear, no more than one line
-   - Links should be directly accessible
-5. Commit your changes (`git commit -m 'Add some AmazingResource'`)
-6. Push to the branch (`git push origin feature/AmazingResource`)
-7. Open a Pull Request
+- Closed-source commercial apps and promotions for paid SaaS.
+- Chat websites that only wrap a model API.
+- NSFW or 18+ romance products.
+- Marketing copy, rankings and unsupported claims.
 
-### Resource Addition Guidelines
+## Choose one category
 
-- **Quality First**: Only add high-quality, useful resources
-- **Avoid Duplicates**: Check if the resource already exists
-- **Correct Categorization**: Add resources to the most appropriate category
-- **Clear Description**: Provide concise but informative descriptions
-- **Valid Links**: Ensure all links are accessible
+1. **Personal Agent Runtimes** cover orchestration, tools, skills and OS or messaging integrations.
+2. **Embodied Companion Agents** are applications for interacting with a persistent character.
+3. **Memory & Identity** covers long-term recall, persona and agent state.
+4. **Realtime Voice & Multimodal** covers speech models and streaming audio or video pipelines.
+5. **Avatar & Embodiment** covers rendering, animation, expressions and lip sync.
+6. **Community & Curated Lists** collects directories and community resources.
 
-### Category Descriptions
+## Submit a change
 
-- **Frameworks and Tools**: Development frameworks, SDKs, tool libraries, etc.
-- **Models and Datasets**: Pre-trained models, datasets, model weights, etc.
-- **Applications and Platforms**: Actual applications, online platforms, services, etc.
-- **Research and Papers**: Academic papers, research reports, etc.
-- **Community and Resources**: Forums, Discord, Reddit, blogs, etc.
-- **Tutorials and Guides**: Tutorials, guides, documentation, etc.
+Update [README.md](README.md) and [README.zh-CN.md](README.zh-CN.md) together. Use the same category, position, name, canonical URL and star count in both. Translate the description. Use one line per entry and list each URL once.
 
-### Commit Message Conventions
+```markdown
+- [Name](https://github.com/owner/repo) ⭐ ~<stars> - Concise description
+```
 
-- Use clear, descriptive commit messages
-- For adding resources, use format: `Add: [Resource Name]`
-- For fixes, use format: `Fix: [Issue Description]`
-- For updates, use format: `Update: [Update Content]`
+Replace `<stars>` with a count such as `618`, `52.4k` or `151k`. End archived entries with `(archived)` in English and `（已归档）` in Chinese. Flag outdated resources explicitly.
 
-## Code of Conduct
+Open the link, check that the project fits the list and run the local validator before opening a PR.
 
-- Be friendly and respectful
-- Welcome different viewpoints and experiences
-- Gracefully accept constructive criticism
-- Focus on what's best for the community
-
-## Issue Reporting
-
-If you find issues or have suggestions, please open an Issue.
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the same license as the project.
-
+```sh
+python3 scripts/sync_repos.py --validate-pr
+```
